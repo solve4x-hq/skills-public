@@ -4,7 +4,7 @@ description: Use when a change touches anything a person sees in a web UI, befor
 visibility: public
 scope: personal
 layer: engineering
-last-verified: 2026-11-26
+last-verified: 2026-12-09
 ---
 # ui-check
 
@@ -25,6 +25,9 @@ Look at the real page, not the code, and catch what a person would trip over.
 ## gotchas
 - A passing test suite says nothing about layout. Only looking does.
 - Formatting and CSS changes can move things on pages you didn't edit; shoot the neighbours too.
+- A shot taken while the page is still fading or rising in looks dim, and its parts can seem to overlap. Wait until the page says it has settled (or a second longer) and re-shoot before you "fix" it.
+- A shared class with no style rule anywhere looks plainly unstyled (columns run together, no spacing), and nobody notices it for months. When a table or list looks raw, search the stylesheets for its class before adding page-only CSS. If no rule exists, give the class one shared rule, kept weak, so a page's own class still wins.
+- Many shots cost many tokens to look at. Put them on contact sheets (a grid of small shots on one image, each labelled) and open the full-size shot only where something looks off. For a before/after set, put the before and after of each page side by side.
 - Real data is messier than test data: use the product's busiest demo data (Core: the busy-day demo). Never copy or open a live database to get real data.
 - Anything the person must type or paste somewhere else (a sign-in code, a one-time code, a value for another site) gets its own panel, set apart from the rest. It shows the value large, has one button that copies it and opens where it goes, and gives short steps that say what it is and what it isn't ("not your authenticator code"). Buried in a card's text, people type the wrong code.
 
